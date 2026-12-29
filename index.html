@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#14362b" />
+    <title>Explore India — Youth, Culture &amp; Responsible Tourism</title>
+    <link rel="icon" href="data:," />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#home">Explore India</a>
+      <nav aria-label="Primary navigation">
+        <a href="#destinations">Destinations</a><a href="#culture">Culture</a><a href="#youth">Youth</a><a href="#budget">Budget</a><a href="#cuisine">Cuisine</a>
+      </nav>
+      <button class="button small" data-open-mitra>Ask Mitra</button>
+      <button class="menu-button" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    </header>
+    <nav class="mobile-nav" id="mobileNav" hidden aria-label="Mobile navigation">
+      <a href="#destinations">Destinations</a><a href="#culture">Culture</a><a href="#youth">Youth</a><a href="#budget">Budget</a><a href="#cuisine">Cuisine</a>
+    </nav>
+    <main>
+      <section id="home" class="hero">
+        <div class="hero-art" aria-hidden="true"><div class="sun"></div><div class="palace">◡<span>▥</span></div></div>
+        <div class="hero-copy">
+          <p class="eyebrow">TRAVEL · CULTURE · YOUTH ADVANCEMENT</p>
+          <h1>Discover the living soul of India</h1>
+          <p>Explore remarkable heritage places, celebrate regional arts, and plan trips that direct meaningful income to young local guides, hosts, and makers.</p>
+          <a class="button gold" href="#destinations">Explore destinations →</a>
+          <a class="hero-link" href="#youth">Youth opportunities</a>
+        </div>
+      </section>
+      <div class="utility"><span>6 curated regions　·　Voice guide in EN, HI, TE, TA, OR　·　Live INR budget planner</span><button id="openSaved">My trip (<span id="savedCount">0</span>)</button></div>
+
+      <section class="section" id="destinations">
+        <div class="section-heading"><div><p class="kicker">01. DESTINATIONS</p><h2>Where history meets a younger generation</h2></div><p>Select a destination to discover etiquette, daily costs, and youth-led experiences.</p></div>
+        <div class="toolbar"><div class="filters" id="filters"></div><input id="search" type="search" placeholder="Search place, state, or craft…" aria-label="Search destinations" /></div>
+        <div class="destinations" id="destinationsGrid"></div>
+        <p id="empty" class="empty" hidden>No destinations match. Try another search or theme.</p>
+      </section>
+
+      <section class="section alt" id="culture">
+        <div class="section-heading"><div><p class="kicker">02. CULTURE &amp; HERITAGE</p><h2>Traditions kept alive through practice and respect</h2></div><p>Regional dance, seasonal gatherings, and family crafts thrive when travelers engage thoughtfully.</p></div>
+        <div class="culture-grid">
+          <article class="culture-card"><div class="art-art dance">◉<span>✦</span></div><p class="kicker">01 · PAN-INDIA</p><h3>Classical Dance Traditions</h3><p>Storytelling through rhythm, hand mudras, and expression.</p></article>
+          <article class="culture-card"><div class="art-art festival">✺</div><p class="kicker">02 · REGIONAL CALENDARS</p><h3>Seasonal Festivals</h3><p>Harvest gratitude, lights, music, and neighborhood hospitality.</p></article>
+          <article class="culture-card"><div class="art-art craft">◇</div><p class="kicker">03 · LIVING CRAFT</p><h3>Art &amp; Handicrafts</h3><p>Textiles, painting, and natural pigment lineages.</p></article>
+        </div>
+      </section>
+
+      <section class="section sage" id="youth">
+        <div class="section-heading"><div><p class="kicker">03. YOUTH ADVANCEMENT</p><h2>Responsible travel creates real careers for young locals</h2></div><p>Heritage interpretation, community stays, and direct craft studios help the next generation lead.</p></div>
+        <div class="youth-card"><div><p class="kicker">HERITAGE INTERPRETATION · ₹950–₹2,500 PER WALK</p><h3>Local Guides &amp; Storytellers</h3><p>Young historians, ecology students, and multilingual residents turn overlooked lanes, monuments, and wetlands into researched walking and cycling experiences.</p><p class="impact">Direct booking keeps roughly 90% of tour fees inside the local community.</p><ul><li>Regional heritage &amp; archival storytelling</li><li>Multilingual guest hosting</li><li>First aid, trail ethics &amp; crowd-free routing</li></ul></div><div class="youth-art"><span>Community-led<br />experiences</span><b>90%<small>direct local fee</small></b></div></div>
+        <button class="button" id="hostToggle">Apply as a youth host ↗</button>
+        <form id="hostForm" class="host-form" hidden><h3>Register your local tourism idea</h3><div class="form-grid"><label>Full name<input required minlength="2" id="hostName"></label><label>City or village<input required minlength="2" id="hostCity"></label></div><label>Experience or craft<textarea required minlength="15" id="hostIdea"></textarea></label><button class="button" type="submit">Save host draft</button><span id="hostStatus" role="status"></span></form>
+      </section>
+
+      <section class="section" id="budget">
+        <div class="section-heading"><div><p class="kicker">04. TRIP BUDGET STUDIO</p><h2>Plan realistic costs and see your local impact</h2></div><p>Adjust your estimates in Indian rupees and see a live breakdown.</p></div>
+        <div class="budget-card"><div class="budget-fields"><label>Total trip budget (₹)<input type="number" id="tripBudget" value="30000" min="0" step="500"></label><label>Number of travelers<input type="number" id="travelers" value="2" min="1" max="30"></label></div>
+          <div class="costs"><label>Transport<input type="number" data-cost="transport" value="4000" min="0"></label><label>Accommodation<input type="number" data-cost="stay" value="8000" min="0"></label><label>Food &amp; cafés<input type="number" data-cost="food" value="5000" min="0"></label><label>Activities &amp; guides<input type="number" data-cost="activities" value="3500" min="0"></label><label>Crafts &amp; other<input type="number" data-cost="other" value="1500" min="0"></label></div>
+          <label class="share-label">Share directed to local youth hosts, cafés &amp; artisans <strong id="shareValue">60%</strong><input type="range" id="youthShare" min="0" max="100" step="5" value="60"></label>
+          <aside class="summary"><p class="kicker">ESTIMATED TOTAL SPEND</p><strong id="totalSpend">₹0</strong><p id="budgetStatus"></p><div class="summary-grid"><div>Per traveler<strong id="perPerson">₹0</strong></div><div>Est. local youth spend<strong id="youthImpact">₹0</strong></div></div><button class="button" data-open-mitra>Review with Mitra →</button></aside>
+        </div>
+      </section>
+
+      <section class="section alt" id="cuisine">
+        <div class="section-heading"><div><p class="kicker">05. TASTE OF INDIA</p><h2>Regional kitchens worth travelling for</h2></div><p>Food is the quickest way to connect with neighborhood culture.</p></div>
+        <div class="cuisine-grid"><article><div class="food-art">◉</div><p class="kicker">VEGAN-FRIENDLY · ₹120–₹350 / MEAL</p><h3>South Indian Classics</h3><p>Dosa, idli, sambar, and fresh coconut chutneys served on banana leaves.</p></article><article><div class="food-art biryani">✺</div><p class="kicker">VEG &amp; NON-VEG · ₹220–₹520 / PLATE</p><h3>Regional Biryani Styles</h3><p>Long-grain rice slow-sealed in dum pots with saffron and whole spices.</p></article><article><div class="food-art snacks">◇</div><p class="kicker">VEGETARIAN · ₹40–₹180 / SERVING</p><h3>Iconic Street Snacks</h3><p>Crisp samosas, tangy chaat, and vada pav: sweet, spicy, sour, and crunchy.</p></article></div>
+      </section>
+    </main>
+    <footer><strong>Explore India</strong><span>Tourism, living culture, and youth livelihoods across every region.</span><button data-open-mitra>Mitra guide</button></footer>
+    <button class="floating" data-open-mitra aria-label="Open Mitra guide">Mitra</button>
+    <div class="overlay" id="modal" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="close" id="closeModal" aria-label="Close">✕</button><div id="modalContent"></div></section></div>
+    <div class="overlay" id="mitra" hidden><section class="mitra" role="dialog" aria-modal="true" aria-label="Mitra travel guide"><button class="close" id="closeMitra" aria-label="Close">✕</button><p class="kicker">YOUR LOCAL TRAVEL COMPANION</p><h2>Mitra</h2><p>Ask me about India’s places, culture, youth-led experiences, or your live trip budget.</p><div class="chat" id="chat"></div><form id="chatForm"><input id="chatInput" placeholder="Ask about places, culture, or budget…" autocomplete="off"><button class="button">Send →</button></form></section></div>
+    <script src="script.js"></script>
+  </body>
+</html>
